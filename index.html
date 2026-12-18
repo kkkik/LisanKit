@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>LisanKit</title>
+  <link rel="stylesheet" href="web/style.css">
+</head>
+<body>
+  <svg style="display:none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 15v2"/></symbol>
+    <symbol id="upload" viewBox="0 0 24 24"><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3M12 16V3m-5 5 5-5 5 5"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3M12 3v13m-5-5 5 5 5-5"/></symbol>
+    <symbol id="reset" viewBox="0 0 24 24"><path d="M3 5v6h6M3 11a9 9 0 1 1 2 7"/></symbol>
+    <symbol id="clear" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></symbol>
+    <symbol id="scan" viewBox="0 0 24 24"><path d="M3 8V5a2 2 0 0 1 2-2h3m8 0h3a2 2 0 0 1 2 2v3m0 8v3a2 2 0 0 1-2 2h-3m-8 0H5a2 2 0 0 1-2-2v-3m5-4 3 3 5-6"/></symbol>
+    <symbol id="file" viewBox="0 0 24 24"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM13 2v7h7M10 12l-2 3 2 3m4-6 2 3-2 3"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></symbol>
+    <symbol id="swap" viewBox="0 0 24 24"><path d="M3 8h17l-4-4M21 16H4l4 4"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap row">
+      <div class="brand" dir="ltr">
+        <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+          <rect width="36" height="36" rx="11" fill="#5344cc"/>
+          <path d="M13 8c-5 0 0 10-6 10 6 0 1 10 6 10M23 8c5 0 0 10 6 10-6 0-1 10-6 10" fill="none" stroke="white" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="m14 18 3 3 5-6" fill="none" stroke="#abf3d7" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        LisanKit
+      </div>
+      <div class="row controls">
+        <span class="private"><svg class="i"><use href="#lock"/></svg><span data-t="privacy"></span></span>
+        <button id="language" class="outline"><svg class="i"><use href="#globe"/></svg><span data-t="language"></span></button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="row intro">
+      <div><h1 data-t="title"></h1><p data-t="intro"></p></div>
+      <div class="row tools">
+        <button id="sample"><svg class="i"><use href="#reset"/></svg><span data-t="sample"></span></button>
+        <button id="clearAll"><svg class="i"><use href="#clear"/></svg><span data-t="clear"></span></button>
+      </div>
+    </section>
+    <div class="editors">
+      <section class="panel editor" id="sourcePanel">
+        <div class="row cap">
+          <div class="row tag"><svg class="i"><use href="#file"/></svg><h2 id="sourceLabel" data-t="source"></h2><bdi id="sourceName"></bdi></div>
+          <button id="sourceOpen"><svg class="i"><use href="#upload"/></svg><span data-t="open"></span></button>
+        </div>
+        <div class="code" dir="ltr">
+          <pre aria-hidden="true" id="sourceLines"></pre>
+          <textarea id="source" aria-labelledby="sourceLabel" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+        </div>
+        <input id="sourceFile" type="file" hidden accept=".json,application/json">
+      </section>
+      <button class="outline" id="reverse"><svg class="i"><use href="#swap"/></svg></button>
+      <section class="panel editor" id="targetPanel">
+        <div class="row cap">
+          <div class="row tag"><svg class="i"><use href="#file"/></svg><h2 id="targetLabel" data-t="target"></h2><bdi id="targetName"></bdi></div>
+          <button id="targetOpen"><svg class="i"><use href="#upload"/></svg><span data-t="open"></span></button>
+        </div>
+        <div class="code" dir="ltr">
+          <pre aria-hidden="true" id="targetLines"></pre>
+          <textarea id="target" aria-labelledby="targetLabel" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+        </div>
+        <input id="targetFile" type="file" hidden accept=".json,application/json">
+      </section>
+    </div>
+    <div class="row options">
+      <div class="row mode">
+        <label><input id="plural" type="checkbox" role="switch" checked><span data-t="plural"></span></label>
+        <label class="locale"><span data-t="locale"></span><input id="locale" dir="ltr" value="ar" maxlength="60" placeholder="ar" spellcheck="false"></label>
+      </div>
+      <button class="primary" id="run"><svg class="i"><use href="#scan"/></svg><span data-t="run"></span><kbd dir="ltr">Ctrl ↵</kbd></button>
+    </div>
+    <div id="alert" role="alert" hidden></div>
+    <section class="panel results">
+      <div class="row reportHead">
+        <div class="row stats"><h2 data-t="results"></h2><span id="summary" role="status"></span></div>
+        <button id="save" class="outline"><svg class="i"><use href="#download"/></svg><span data-t="save"></span></button>
+      </div>
+      <div id="report" hidden>
+        <div class="row filters">
+          <div class="row" id="chips"></div>
+          <label class="search"><svg class="i"><use href="#search"/></svg><input type="search" id="query" dir="auto"></label>
+        </div>
+        <div id="list"></div>
+        <button id="more" hidden data-t="more"></button>
+      </div>
+      <p id="notice"></p>
+    </section>
+    <div class="bottom row">
+      <p id="hint"></p>
+      <div class="row tools">
+        <button id="fixed" class="outline" data-t="fixed" hidden></button>
+        <button id="saveTarget" class="outline" hidden><svg class="i"><use href="#download"/></svg><span data-t="saveTarget"></span></button>
+      </div>
+    </div>
+    <noscript>Enable JavaScript to use LisanKit. يتطلب تشغيل الأداة تفعيل جافاسكربت.</noscript>
+  </main>
+  <script src="lib/check.js"></script>
+  <script src="web/sample.js"></script>
+  <script src="web/app.js"></script>
+</body>
+</html>

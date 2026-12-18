@@ -1,0 +1,10 @@
+{
+  "welcome": "Welcome, {{name}}!",
+  "cart": {
+    "item_one": "One item",
+    "item_other": "{{count}} items",
+    "checkout": "Checkout"
+  },
+  "profile": "My profile",
+  "help": "Get help"
+}

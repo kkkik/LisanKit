@@ -1,0 +1,16 @@
+{
+  "name": "lisankit",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Offline checks for JSON translations and i18next cardinal plurals",
+  "type": "commonjs",
+  "main": "lib/check.js",
+  "bin": { "lisankit": "bin/lisankit.js" },
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test",
+    "demo": "node bin/lisankit.js examples/en.json examples/ar.fixed.json --i18next ar",
+    "build": "node scripts/build.js"
+  },
+  "license": "MIT"
+}

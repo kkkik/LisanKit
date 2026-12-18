@@ -1,0 +1,5 @@
+const sampleData = {
+  "en": "{\n  \"welcome\": \"Welcome, {{name}}!\",\n  \"cart\": {\n    \"item_one\": \"One item\",\n    \"item_other\": \"{{count}} items\",\n    \"checkout\": \"Checkout\"\n  },\n  \"profile\": \"My profile\",\n  \"help\": \"Get help\"\n}",
+  "ar": "{\n  \"welcome\": \"أهلًا، {{user}}!\",\n  \"cart\": {\n    \"item_zero\": \"لا توجد عناصر\",\n    \"item_one\": \"عنصر واحد\",\n    \"item_two\": \"عنصران\",\n    \"item_few\": \"{{count}} عناصر\",\n    \"item_other\": \"{{count}} عنصر\",\n    \"checkout\": \"إتمام الشراء\"\n  },\n  \"profile\": \"\",\n  \"support\": \"الدعم\"\n}",
+  "ar.fixed": "{\n  \"welcome\": \"أهلًا، {{name}}!\",\n  \"cart\": {\n    \"item_zero\": \"لا توجد عناصر\",\n    \"item_one\": \"عنصر واحد\",\n    \"item_two\": \"عنصران\",\n    \"item_few\": \"{{count}} عناصر\",\n    \"item_many\": \"{{count}} عنصرًا\",\n    \"item_other\": \"{{count}} عنصر\",\n    \"checkout\": \"إتمام الشراء\"\n  },\n  \"profile\": \"ملفي الشخصي\",\n  \"help\": \"طلب المساعدة\"\n}"
+};

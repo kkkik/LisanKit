@@ -1,0 +1,14 @@
+{
+  "welcome": "أهلًا، {{name}}!",
+  "cart": {
+    "item_zero": "لا توجد عناصر",
+    "item_one": "عنصر واحد",
+    "item_two": "عنصران",
+    "item_few": "{{count}} عناصر",
+    "item_many": "{{count}} عنصرًا",
+    "item_other": "{{count}} عنصر",
+    "checkout": "إتمام الشراء"
+  },
+  "profile": "ملفي الشخصي",
+  "help": "طلب المساعدة"
+}

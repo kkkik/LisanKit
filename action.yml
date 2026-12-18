@@ -1,0 +1,28 @@
+name: LisanKit
+description: Compare two UTF-8 JSON translation catalogs with optional i18next cardinal plural checks
+inputs:
+  source:
+    description: Path to the reference JSON in the checked-out workspace
+    required: true
+  target:
+    description: Path to the translated JSON in the checked-out workspace
+    required: true
+  locale:
+    description: Enable i18next cardinal checks for this locale. Leave empty for literal comparison.
+    required: false
+    default: ''
+runs:
+  using: composite
+  steps:
+    - name: Compare catalogs
+      shell: bash
+      env:
+        LISAN_SOURCE: ${{ inputs.source }}
+        LISAN_TARGET: ${{ inputs.target }}
+        LISAN_LOCALE: ${{ inputs.locale }}
+      run: |
+        args=("$LISAN_SOURCE" "$LISAN_TARGET")
+        if [[ -n "$LISAN_LOCALE" ]]; then
+          args+=(--i18next "$LISAN_LOCALE")
+        fi
+        node "$GITHUB_ACTION_PATH/bin/lisankit.js" "${args[@]}"

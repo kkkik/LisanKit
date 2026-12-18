@@ -1,0 +1,32 @@
+name: Verify LisanKit
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [20, 22, 24]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm test
+      - run: npm run build
+      - name: Check the corrected Arabic example
+        uses: ./
+        with:
+          source: examples/en.json
+          target: examples/ar.fixed.json
+          locale: ar
+      - name: Save standalone HTML
+        if: matrix.node == 24
+        uses: actions/upload-artifact@v4
+        with:
+          name: LisanKit-offline
+          path: dist/LisanKit.html
+          if-no-files-found: error
